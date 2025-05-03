@@ -1,4 +1,10 @@
 Rails.application.routes.draw do
+  namespace :doctors do
+    get "dashboard/show"
+  end
+  namespace :receptionists do
+    get "dashboard/show"
+  end
   devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>
+    <%= content_for(:title) || "Nano Hms" %>
+  </title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= yield :head %>
+
+        <link rel="manifest" href="/manifest.json">
+        <link rel="icon" href="/icon.png" type="image/png">
+        <link rel="icon" href="/icon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/icon.png">
+        <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+        <%= javascript_importmap_tags %>
+      </head>
+
+<body>
+  <main>
+      <p class="notice"><%= notice %></p>
+      <p class="alert"><%= alert %></p>
+    <section class="dashboard">
+      <aside class="main-side-bar">
+        <nav>
+          <div class="nav-controller">
+            <div class="close-btn">❌</div>
+          </div>
+          <div class="nav-links">
+            <div class="links-ul">
+              <div><a href=""></a>Manage Patients</a></div>
+              <div><a href=""></a>Make Annoucnement</a></div>
+              <div><a href=""></a>View Docotrs</a></div>
+            </ul>
+          </div>
+        </nav>
+      </aside>
+      <main class="main-dashboard-interactive">
+        <header>Welcome Receptionist</header>
+        <section>
+          <div class="tabs-section">
+            <a href=""></a><a href=""></a><a href=""></a>
+          </div>
+          This is main interactivity area
+          <%= yield %>
+        </section>
+        <footer>Nav links</footer>
+      </main>
+    </section>
+  </main>
+</body>
+
+</html>

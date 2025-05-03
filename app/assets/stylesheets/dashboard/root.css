@@ -1,0 +1,20 @@
+:root {
+  /* Primary Colors */
+  --primary-color: #4CAF50; /* Green */
+  --secondary-color: #FFC107; /* Amber */
+
+  /* Background Colors */
+  --background-color: #f4f7fc; /* Light Blue */
+  --card-background-color: #ffffff; /* White for cards */
+  --sidebar-background-color: #2c3e50; /* Dark Blue for Sidebar */
+
+  /* Text Colors */
+  --primary-text-color: #333333; /* Dark Gray for main text */
+  --secondary-text-color: #555555; /* Lighter Gray for secondary text */
+  --link-color: #2980b9; /* Blue for links */
+  --disabled-text-color: #cccccc; /* Gray for disabled text */
+  
+  /* Border Colors */
+  --border-color: #e1e1e1; /* Light Gray Border */
+  --hover-border-color: #ccc; /* Hover border color */
+}

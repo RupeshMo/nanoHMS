@@ -1,0 +1,84 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh; /* dvh is fine as fallback, order doesn't matter here */
+}
+
+main {
+  height: 100%;
+  width: 100%;
+  display: flex;
+}
+
+/* Dashboard wrapper */
+section.dashboard {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+}
+
+/* Main interactive area inside dashboard */
+section.dashboard > .main-dashboard-interactive {
+  display: grid;
+  grid-template-rows: 1fr 10fr 1fr;
+  background-color: var(--background-color);
+  height: 100%;
+  width: 100%;
+}
+
+header , footer {
+  background-color: var(--card-background-color) ;
+}
+
+
+/* Sidebar */
+aside.main-side-bar {
+  background-color: var(--sidebar-background-color);
+  width: 23%;
+  height: 100%;
+  transition: width 300ms ease;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  height: inherit;
+}
+.nav-controller {
+  height: 5%;
+}
+.nav-links {
+  height: 95%;
+
+}
+
+aside.collapse-side-bar {
+  width: 3%;
+} 
+
+.nav-links > div.links-ul {
+  display: flex;
+  color: var(--link-color);
+  flex-direction: column;
+  height: 40%;
+  /* background-color: bisque; */
+}
+
+div.links-ul > * {
+  font-size: 1.3rem;
+  list-style-type: none;
+  padding: 4px 8px;
+  margin: 4px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+a{
+ font-weight: bold;
+}
