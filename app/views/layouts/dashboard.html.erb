@@ -30,9 +30,13 @@
           </div>
           <div class="nav-links">
             <div class="links-ul">
+              <% if current_user.role == "receptionist" %>
               <div><a href=""></a>Manage Patients</a></div>
               <div><a href=""></a>Make Annoucnement</a></div>
               <div><a href=""></a>View Docotrs</a></div>
+              <% elsif current_user.role == "doctor" %>
+              <div><a href=""></a>doctor thing</div>
+              <% end %>
             </ul>
           </div>
         </nav>
