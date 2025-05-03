@@ -1,2 +1,7 @@
 <h1>Receptionists::Dashboard#show</h1>
-<p>Find me in app/views/receptionists/dashboard/show.html.erb</p>
+
+<div class="tabs-group">
+  <%= link_to "Register New Patient", new_receptionists_patient_path, data: { turbo_frame: "new_patient" } %>
+  <%= link_to "View Patients", receptionists_patients_path, data: { turbo_frame: "new_patient" } %>
+</div>
+

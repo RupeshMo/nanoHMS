@@ -10,9 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_05_03_042238) do
+ActiveRecord::Schema[7.2].define(version: 2025_05_03_103013) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "consultations", force: :cascade do |t|
+    t.bigint "patient_id", null: false
+    t.bigint "doctor_id", null: false
+    t.text "notes"
+    t.date "date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["doctor_id"], name: "index_consultations_on_doctor_id"
+    t.index ["patient_id"], name: "index_consultations_on_patient_id"
+  end
 
   create_table "doctors", force: :cascade do |t|
     t.bigint "user_id", null: false
@@ -21,6 +32,30 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_03_042238) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_doctors_on_user_id"
+  end
+
+  create_table "patients", force: :cascade do |t|
+    t.string "patient_name"
+    t.string "patient_email"
+    t.string "patient_mobile"
+    t.text "patient_address"
+    t.string "patient_gender"
+    t.date "patient_dob"
+    t.integer "patient_age"
+    t.decimal "registration_fee"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["patient_email"], name: "index_patients_on_patient_email", unique: true
+  end
+
+  create_table "tests", force: :cascade do |t|
+    t.bigint "consultation_id", null: false
+    t.string "name"
+    t.string "status"
+    t.text "result"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["consultation_id"], name: "index_tests_on_consultation_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -36,5 +71,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_03_042238) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "consultations", "doctors"
+  add_foreign_key "consultations", "patients"
   add_foreign_key "doctors", "users"
+  add_foreign_key "tests", "consultations"
 end

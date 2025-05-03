@@ -1,9 +1,18 @@
 Rails.application.routes.draw do
+
   namespace :doctors do
+    resources :patients do
+      resources :consultations, module: :patients
+    end
+    resources :tests
+    get "patients/index"
+    get "patients/show"
     get "dashboard/show"
   end
+
   namespace :receptionists do
     get "dashboard/show"
+    resources :patients
   end
   devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

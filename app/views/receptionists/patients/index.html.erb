@@ -1,0 +1,12 @@
+<%= turbo_frame_tag "new_patient" do %>
+  <h2>Patient List</h2>
+  <ul>
+    <% @patients.each do |patient| %>
+      <li><%= patient.patient_name %></li>
+      <div>
+        <%= link_to "view", receptionists_patient_path(patient) %>
+        <%= link_to "edit", edit_receptionists_patient_path(patient) %>
+      </div>
+    <% end %>
+  </ul>
+<% end %>
