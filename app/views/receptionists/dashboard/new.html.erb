@@ -1,0 +1,19 @@
+<%= turbo_stream_from "announcements" %>
+
+<h2>Send Announcement</h2>
+
+<%= form_with model: @announcement, url: receptionists_dashboard_announce_path, method: :post do |f| %>
+  <div>
+    <%= f.label :title %><br>
+    <%= f.text_field :title, placeholder: "Enter a title" %>
+  </div>
+
+  <div>
+    <%= f.label :message %><br>
+    <%= f.text_field :message, placeholder: "Enter your message" %>
+  </div>
+
+  <%= f.submit "Send" %>
+<% end %>
+
+<div id="announcement_stream"></div>

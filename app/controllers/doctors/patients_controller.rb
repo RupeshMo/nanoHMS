@@ -1,7 +1,5 @@
-class Doctors::PatientsController < ApplicationController
+class Doctors::PatientsController < Doctors::BaseController
 
-  before_action :authenticate_user!
-  before_action :require_doctor
   def index
     @patients = Patient.all
   end
@@ -11,9 +9,4 @@ class Doctors::PatientsController < ApplicationController
 
   private
 
-  def require_doctor
-    if !current_user.doctor?
-      redirect_to "/", alert: "Access Denied"
-    end
-  end
 end

@@ -1,3 +1,3 @@
-class Doctors::TestsController < ApplicationController
+class Doctors::TestsController < Doctors::BaseController
   
 end

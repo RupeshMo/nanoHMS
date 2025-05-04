@@ -4,5 +4,6 @@
 
 <% @patients.each do |patient| %>
 <%= patient.patient_name %>
+<%= link_to "Consult Patients", new_doctors_patient_consultation_path(patient), class: "tab-link" %>
 
 <%end %>

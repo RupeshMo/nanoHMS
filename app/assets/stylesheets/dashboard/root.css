@@ -1,4 +1,12 @@
 :root {
+  --s: 60px; /* control the size*/
+  --c1: var(--primary-color);
+  --c2: var(--card-background-color);
+  
+  --_g: 
+     var(--c1) 0%  5% ,var(--c2) 6%  15%,var(--c1) 16% 25%,var(--c2) 26% 35%,var(--c1) 36% 45%,
+     var(--c2) 46% 55%,var(--c1) 56% 65%,var(--c2) 66% 75%,var(--c1) 76% 85%,var(--c2) 86% 95%,
+     #0000 96%;
   /* Primary Colors */
   --primary-color: #4CAF50; /* Green */
   --secondary-color: #FFC107; /* Amber */
@@ -7,6 +15,7 @@
   --background-color: #f4f7fc; /* Light Blue */
   --card-background-color: #ffffff; /* White for cards */
   --sidebar-background-color: #2c3e50; /* Dark Blue for Sidebar */
+  --sidebar-background-color-2: #a2bfdc; /* Dark Blue for Sidebar */
 
   /* Text Colors */
   --primary-text-color: #333333; /* Dark Gray for main text */
@@ -16,5 +25,7 @@
   
   /* Border Colors */
   --border-color: #e1e1e1; /* Light Gray Border */
-  --hover-border-color: #ccc; /* Hover border color */
+  --hover-border-color: #5f5454; /* Hover border color */
+
+  --main-font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }

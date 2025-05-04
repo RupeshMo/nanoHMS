@@ -1,5 +1,4 @@
-class Doctors::Patients::ConsultationsController < ApplicationController
-  layout "dashboard"
+class Doctors::Patients::ConsultationsController < Doctors::BaseController
   before_action :set_patient
   def index
   end
@@ -12,7 +11,7 @@ class Doctors::Patients::ConsultationsController < ApplicationController
   def create
     debugger
     @consultation = @patient.consultations.build(consultation_params)
-    @consultation.doctor_id = current_user.doctor.id;
+    @consultation.doctor_id = current_user.id;
     
     if @consultation.save
       redirect_to doctors_patient_consultation_path(@patient, @consultation), notice: 'Consultation was successfully created.'

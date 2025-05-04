@@ -1,0 +1,20 @@
+<main class="main-auths">
+
+  <div>
+    <%if !user_signed_in? %>
+    <div class="left-auths">
+      <h4>
+        Welcome to nanohms!
+      </h4>
+      <div class="links-auths">
+        <%= link_to "Register", new_user_registration_path(@user) %>
+        <%= link_to "Login", new_user_session_path %>
+      </div>
+    </div>
+    <%end%>
+    <div class="right-auths">
+      <div class="pattern-right">
+      </div>
+    </div>
+  </div>
+</main>

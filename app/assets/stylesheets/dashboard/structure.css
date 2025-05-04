@@ -6,12 +6,13 @@ body {
   margin: 0;
   height: 100vh;
   height: 100dvh; /* dvh is fine as fallback, order doesn't matter here */
+  font-family: var(--main-font-family);
+  background-color: var(--background-color);
 }
 
 main {
   height: 100%;
   width: 100%;
-  display: flex;
 }
 
 /* Dashboard wrapper */

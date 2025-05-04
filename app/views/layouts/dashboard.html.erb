@@ -31,8 +31,8 @@
           <div class="nav-links">
             <div class="links-ul">
               <% if current_user.role == "receptionist" %>
-              <div><a href="/receptionists/patients/new">Manage Patients</a></div>
-              <div><a href=""></a>Make Annoucnement</a></div>
+              <div><a href="/receptionists/dashboard/show">Manage Patients</a></div>
+              <div><a href="/receptionists/dashboard/new">Make Annoucnement</a></div>
               <div><a href=""></a>View Docotrs</a></div>
               <% elsif current_user.role == "doctor" %>
               <div><a href=""></a>doctor thing</div>
@@ -42,10 +42,20 @@
         </nav>
       </aside>
       <main class="main-dashboard-interactive">
-        <header>Welcome Receptionist</header>
+        <header>Welcome Receptionist
+<%= button_to "Sign out", destroy_user_session_path, method: :delete %> 
+<%= link_to "Edit", edit_user_registration_path%>
+        </header>
         <section>
           <div class="tabs-section">
-            <a href=""></a><a href=""></a><a href=""></a>
+            <div class="tabs-group">
+              <% if current_user.role == "receptionist" %>
+              <%= link_to "Register New Patient", new_receptionists_patient_path, data: { turbo_frame: "new_patient" } , class: "tab-link"%>
+              <%= link_to "View Patients", receptionists_patients_path, data: { turbo_frame: "new_patient" } ,  class: "tab-link"%>
+              <% elsif current_user.role == "doctor" %>
+              <%= link_to "View Patients", doctors_patients_path, data: { turbo_frame: "new_patient" } ,  class: "tab-link"%>
+              <%end%>
+            </div>
           </div>
           <%= yield %>
         </section>

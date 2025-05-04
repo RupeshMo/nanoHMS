@@ -1,0 +1,137 @@
+main.main-auths, .main-auths-register {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: inherit;
+  
+}
+
+main.main-auths > div {
+  width: 35%;
+  height: 35%;
+  background-color: var(--sidebar-background-color-2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: box-shadow 300ms ease;
+  border-radius: 5px;
+}
+main.main-auths > div:hover {
+  box-shadow: 4px 4px var(--primary-color), 8px 8px var(--secondary-color);
+
+}
+main.main-auths > div > * {
+  width: 50%;
+  height: 100%;
+  
+  
+}
+
+main.main-auths > div > div> a:nth-child(1){
+  background-color: aqua;
+}
+
+a {
+  color: black;
+  text-decoration: none;
+  font-size: 2rem;
+
+}
+
+
+div.pattern-right {
+    height: 100%;
+    background:
+      radial-gradient(50% 50% at 100% 0,var(--_g)),
+      radial-gradient(50% 50% at 0 100%,var(--_g)),
+      radial-gradient(50% 50%,var(--_g)),
+      radial-gradient(50% 50%,var(--_g)) calc(var(--s)/2) calc(var(--s)/2)
+      var(--c1);
+    background-size: var(--s) var(--s);
+ 
+}
+
+.left-auths {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.links-auths {
+  display: flex;
+  font-size: 1.4rem;
+  justify-content: space-evenly;
+  gap: 10px;
+  flex-wrap: wrap;
+
+}
+
+.links-auths > a {
+  font-size: inherit;
+  background-color: var(--card-background-color);
+  padding: 4px 3px;
+  border-radius: 4px;
+  font-weight: 400;
+  transition: transform 200ms ease ;
+}
+
+.links-auths > a:hover {
+  transform: scale(105%);
+}
+.main-auths-register {
+  
+}
+.main-auths-register > form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: auto;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 2rem;
+}
+
+.register-auths {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid black;
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--sidebar-background-color-2);
+  border-radius: 5px;
+
+}
+
+.register-auths >   a {
+  font-size: inherit;
+  background-color: var(--card-background-color);
+  padding: 4px 3px;
+  border-radius: 4px;
+}
+
+div.field {
+  margin: 4px;
+}
+div.field > label {
+  font-size: 1.2rem;
+
+}
+
+div.field > input, select {
+  font-size: 1.4rem;
+  outline: none;
+  padding: 8px 6px;
+  border-radius: 2px;
+  border: none;
+}
+
+div.field > input:focus {
+  border-bottom: 3px solid var(--hover-border-color);
+  padding-bottom: -3px;
+}

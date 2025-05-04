@@ -1,17 +1,29 @@
-class Receptionists::DashboardController < ApplicationController
-  layout "dashboard"
-  before_action :authenticate_user!
-  before_action :require_receptionists
+class Receptionists::DashboardController < Receptionists::BaseController
+
 
   def show
-    # debugger
+    
   end
 
+  def new
+    @announcement = Announcement.new
+  end
 
-  private
-  def require_receptionists
-    if !current_user.receptionist?
-      redirect_to "/", alert: "Access Denied"
+  def announce
+    @announcement = Announcement.new(announcement_params)
+    if @announcement.save
+      redirect_to receptionists_dashboard_show_path, notice: "Announcement Sent!"
+    else
+      render :show, status: :unprocessible_entity
     end
+
   end
+
+
+
+
+  def announcement_params
+    params.require(:announcement).permit(:message, :title)
+  end
+
 end

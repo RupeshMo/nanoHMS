@@ -12,6 +12,8 @@ Rails.application.routes.draw do
 
   namespace :receptionists do
     get "dashboard/show"
+    get "dashboard/new"
+    post "dashboard/announce", to: "dashboard#announce"
     resources :patients
   end
   devise_for :users
@@ -26,5 +28,5 @@ Rails.application.routes.draw do
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
 
   # Defines the root path route ("/")
-  root "posts#index"
+  root "auths#index"
 end

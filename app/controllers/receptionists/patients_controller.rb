@@ -1,10 +1,6 @@
-class Receptionists::PatientsController < ApplicationController
-  layout "dashboard"
-  before_action :authenticate_user!
-  before_action :require_receptionists
+class Receptionists::PatientsController < Receptionists::BaseController
 
- # app/controllers/receptionists/patients_controller.rb
-def index
+  def index
   @patients = Patient.all
   respond_to do |format|
     format.html do
@@ -65,11 +61,4 @@ end
     params.require(:patient).permit(:patient_name, :patient_email, :patient_mobile, :patient_address, :patient_gender, :patient_dob, :patient_age, :registration_fee)
   end
 
-  
-  private
-  def require_receptionists
-    if !current_user.receptionist?
-      redirect_to "/", alert: "Access Denied"
-    end
-  end
 end
