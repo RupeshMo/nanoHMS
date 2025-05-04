@@ -1,5 +1,4 @@
 <%= turbo_frame_tag "new_patient" do %>
-  <h2>Register New Patient</h2>
+  <h2 class="register-patient-heading">Register New Patient</h2>
   <%= render 'receptionists/patients/shared/form', patient: @patient %>
-  <%= link_to 'Back to Patients', receptionists_patients_path, class: 'button', data: { turbo_frame: "new_patient" } %>
 <% end %>

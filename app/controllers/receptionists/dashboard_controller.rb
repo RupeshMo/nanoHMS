@@ -19,7 +19,9 @@ class Receptionists::DashboardController < Receptionists::BaseController
 
   end
 
-
+  def doctors
+    @doctors = Doctor.all
+  end
 
 
   def announcement_params

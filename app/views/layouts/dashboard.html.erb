@@ -20,8 +20,8 @@
 
 <body>
   <main>
-      <p class="notice"><%= notice %></p>
-      <p class="alert"><%= alert %></p>
+      <!-- <p class="notice"><%= notice %></p>
+      <p class="alert"><%= alert %></p> -->
     <section class="dashboard">
       <aside class="main-side-bar">
         <nav>
@@ -31,20 +31,20 @@
           <div class="nav-links">
             <div class="links-ul">
               <% if current_user.role == "receptionist" %>
-              <div><a href="/receptionists/dashboard/show">Manage Patients</a></div>
-              <div><a href="/receptionists/dashboard/new">Make Annoucnement</a></div>
-              <div><a href=""></a>View Docotrs</a></div>
+                <div><a href="/receptionists/dashboard/show">Manage Patients</a></div>
+                <div><a href="/receptionists/dashboard/new">Make Announcement</a></div>
+                <div><a href="/receptionists/dashboard/doctors">View Doctors</a></div>
               <% elsif current_user.role == "doctor" %>
-              <div><a href=""></a>doctor thing</div>
+                <div><a href="#">Doctor Actions</a></div>
               <% end %>
-            </ul>
+            </div>
           </div>
-        </nav>
+        </nav>        
       </aside>
       <main class="main-dashboard-interactive">
-        <header>Welcome Receptionist
-<%= button_to "Sign out", destroy_user_session_path, method: :delete %> 
-<%= link_to "Edit", edit_user_registration_path%>
+        <header class="dashboard-header">Welcome <%= current_user.role%>
+        <%= button_to "Sign out", destroy_user_session_path, method: :delete %> 
+        <%= link_to "Edit", edit_user_registration_path%>
         </header>
         <section>
           <div class="tabs-section">

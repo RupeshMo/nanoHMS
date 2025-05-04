@@ -32,8 +32,71 @@ section.dashboard > .main-dashboard-interactive {
   width: 100%;
 }
 
-header , footer {
-  background-color: var(--card-background-color) ;
+/* Dashboard Header Styles */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--primary-color); /* Using the primary color from :root */
+  color: var(--card-background-color); /* Text color set to the card background color */
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-bottom: 2px solid var(--border-color); /* Light border */
+}
+
+.dashboard-header a, .dashboard-header button {
+  color: var(--card-background-color); /* White text by default */
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 1rem;
+}
+
+.dashboard-header a:hover, .dashboard-header button:hover {
+  color: var(--secondary-color); /* Hover effect with amber color */
+  transition: color 0.3s ease;
+}
+
+/* Button styling */
+.dashboard-header button {
+  padding: 8px 16px;
+  background-color: transparent;
+  border: 2px solid var(--card-background-color); /* Border color matches card background */
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.dashboard-header button:hover {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+  color: var(--primary-text-color); 
+}
+
+footer {
+  background-color: var(--sidebar-background-color); 
+  color: var(--card-background-color); 
+  text-align: center;
+  padding: 15px;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+footer a {
+  color: var(--card-background-color);
+  text-decoration: none;
+  font-size: 1rem;
+  margin: 0 15px;
+}
+
+footer a:hover {
+  color: var(--secondary-color); 
+  transition: color 0.3s ease;
+}
+
+footer a, .dashboard-header a {
+  font-size: 1rem;
+  margin-left: 20px;
 }
 
 
@@ -44,42 +107,64 @@ aside.main-side-bar {
   height: 100%;
   transition: width 300ms ease;
 }
-
-nav {
-  display: flex;
-  flex-direction: column;
-  height: inherit;
-}
-.nav-controller {
-  height: 5%;
-}
-.nav-links {
-  height: 95%;
-
-}
-
 aside.collapse-side-bar {
   width: 3%;
 } 
 
-.nav-links > div.links-ul {
+nav {
   display: flex;
-  color: var(--link-color);
   flex-direction: column;
-  height: 40%;
-  /* background-color: bisque; */
+  height: 100%;
+  background-color: var(--sidebar-background-color);
 }
 
-div.links-ul > * {
-  font-size: 1.3rem;
-  list-style-type: none;
-  padding: 4px 8px;
-  margin: 4px 6px;
-  border-radius: 3px;
-  border: 1px solid var(--border-color);
+.nav-controller {
+  height: 10%;
+  background-color: var(--primary-color);
+  color: var(--card-background-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+
+.close-btn {
   cursor: pointer;
+  font-size: 1.5rem;
 }
 
-a{
- font-weight: bold;
+.nav-links {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.links-ul {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.links-ul > div {
+  padding: 8px 12px;
+  margin: 4px 0;
+  background-color: var(--card-background-color);
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.links-ul > div:hover {
+  background-color: var(--secondary-color);
+  color: var(--card-background-color);
+}
+
+.links-ul a {
+  font-weight: bold;
+  color: var(--link-color);
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.links-ul a:hover {
+  color: var(--card-background-color);
 }

@@ -1,35 +1,37 @@
-<%= form_with model: [:receptionists, patient], local: true do |f| %>
-  <% if patient.errors.any? %>
-    <div class="error-messages">
-      <h3><%= pluralize(patient.errors.count, "error") %> prevented this patient from being saved:</h3>
-      <ul>
-        <% patient.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<main class="register-patient">
 
+  <%= form_with model: [:receptionists, patient], local: true do |f| %>
+  <% if patient.errors.any? %>
+  <div class="error-messages">
+    <h3><%= pluralize(patient.errors.count, "error") %> prevented this patient from being saved:</h3>
+    <ul>
+      <% patient.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+  <% end %>
+  
   <div class="field">
     <%= f.label :patient_name %>
     <%= f.text_field :patient_name, required: true %>
   </div>
-
+  
   <div class="field">
     <%= f.label :patient_email %>
     <%= f.email_field :patient_email %>
   </div>
-
+  
   <div class="field">
     <%= f.label :patient_mobile %>
     <%= f.telephone_field :patient_mobile, required: true %>
   </div>
-
+  
   <div class="field">
     <%= f.label :patient_address %>
     <%= f.text_area :patient_address %>
   </div>
-
+  
   <div class="field">
     <%= f.label :patient_gender %>
     <%= f.select :patient_gender, Patient.patient_genders.keys.map { |g| [g.humanize, g] }, include_blank: 'Select Gender' %>
@@ -39,18 +41,26 @@
     <%= f.label :patient_dob %>
     <%= f.date_field :patient_dob %>
   </div>
-
+  
   <div class="field">
     <%= f.label :patient_age %>
     <%= f.number_field :patient_age, min: 0 %>
   </div>
-
+  
   <div class="field">
     <%= f.label :registration_fee %>
     <%= f.number_field :registration_fee, step: 0.01, min: 0, placeholder: "e.g. 100.00" %>
   </div>
-
+  
+  <div class="field">
+    <%= f.label :doctor_id, "Select Doctor" %>
+    <%= f.collection_select :doctor_id, Doctor.includes(:user), :id, ->(doctor) { doctor.user.name }, prompt: "Choose a doctor" %>
+  </div>
+  
+  
   <div class="actions">
     <%= f.submit "Create Patient", class: 'button primary' %>
   </div>
-<% end %>
+  <% end %>
+  
+</main>

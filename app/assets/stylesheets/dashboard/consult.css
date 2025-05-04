@@ -1,0 +1,92 @@
+main.register-patient {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: inherit;
+  font-family: inherit;
+  font-size: 1.2rem;
+  background-color: #f4f7fc;
+  padding: 20px;
+}
+
+main.register-patient > form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  width: 60%;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+form > .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+form > .field > label {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--primary-text-color);
+}
+
+form > .field > input,
+form > .field > select,
+form > .field > textarea {
+  padding: 0.8rem;
+  font-size: 1rem;
+  max-width: 100%;
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+form > .field > textarea {
+  resize: vertical;
+}
+
+.register-patient-heading {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-text-color);
+  margin-bottom: 1.5rem;
+}
+
+.register-patient-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.register-patient-footer a {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--link-color);
+  text-decoration: none;
+  border: 1px solid var(--link-color);
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  background-color: var(--card-background-color);
+}
+
+.register-patient-footer a:hover {
+  background-color: var(--link-color);
+  color: #fff;
+}
+
+button[type="submit"] {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #45a049;
+}

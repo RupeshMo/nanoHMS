@@ -1,30 +1,38 @@
-<%= form_with model: [@patient, consultation], url: doctors_patient_consultations_path(@patient), local: true do |f| %>
-  <div class="form-group">
-    <%= f.label :notes %>
-    <%= f.text_area :notes, rows: 4, placeholder: "Enter notes" %>
-  </div>
+<main class="register-patient">
+  <%= form_with model: [@patient, consultation], url: doctors_patient_consultations_path(@patient), local: true do |f| %>
+    <h2 class="register-patient-heading">New Consultation</h2>
 
-  <div class="form-group">
-    <%= f.label :date %>
-    <%= f.date_field :date %>
-  </div>
+    <div class="field">
+      <%= f.label :notes %>
+      <%= f.text_area :notes, rows: 4, placeholder: "Enter notes" %>
+    </div>
 
-  <div class="nested-fields">
-    <%= f.fields_for :tests do |test_fields| %>
-      <div class="nested-test">
-        <%= test_fields.label :name %>
-        <%= test_fields.text_field :name, placeholder: "Enter test name" %>
+    <div class="field">
+      <%= f.label :date %>
+      <%= f.date_field :date %>
+    </div>
 
-        <%= test_fields.label :status %>
-        <%= test_fields.select :status, Test.statuses.keys, prompt: "Select Status" %>
+    <div class="field">
+      <%= f.fields_for :tests do |test_fields| %>
+        <div class="nested-test">
+          <%= test_fields.label :name %>
+          <%= test_fields.text_field :name, placeholder: "Enter test name" %>
 
-        <%= test_fields.label :result %>
-        <%= test_fields.text_area :result %>
-      </div>
-    <% end %>
-  </div>
+          <%= test_fields.label :status %>
+          <%= test_fields.select :status, Test.statuses.keys, prompt: "Select Status" %>
 
-  <div class="form-group">
-    <%= f.submit "Save Consultation" %>
-  </div>
-<% end %>
+          <%= test_fields.label :result %>
+          <%= test_fields.text_area :result, rows: 2 %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= f.submit "Save Consultation" %>
+    </div>
+
+    <div class="register-patient-footer">
+      <%= link_to "Back to Patients", doctors_patients_path, class: "btn-action" %>
+    </div>
+  <% end %>
+</main>

@@ -1,0 +1,85 @@
+/* Patient List Title */
+.patient-list-title {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  font-weight: bold;
+  color: var(--primary-text-color);
+}
+
+/* Table Styling */
+.patient-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 1.1rem;
+  background-color: var(--card-background-color); /* White background for the table */
+  border: 1px solid var(--border-color);
+}
+
+/* Table Header */
+.table-header {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  padding: 12px;
+  text-align: left;
+  font-weight: bold;
+}
+
+/* Table Row Styling */
+.table-row:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.table-row:hover {
+  background-color: #f1f1f1;
+}
+
+/* Table Cells */
+.table-cell {
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+
+/* Table Actions */
+.table-actions {
+  text-align: center;
+}
+
+.btn-action {
+  padding: 8px 16px;
+  text-decoration: none;
+  color: white;
+  border-radius: 4px;
+  margin-right: 5px;
+  font-size: 1rem;
+  display: inline-block;
+}
+
+.view {
+  background-color: var(--primary-color);
+}
+
+.view:hover {
+  background-color: #45a049; /* Slightly darker green on hover */
+}
+
+.edit {
+  background-color: var(--secondary-color);
+}
+
+.edit:hover {
+  background-color: #ffb200; /* Slightly darker amber on hover */
+}
+
+/* Table Responsiveness */
+@media (max-width: 768px) {
+  .patient-table {
+    font-size: 1rem;
+  }
+
+  .table-header,
+  .table-cell {
+    padding: 8px;
+  }
+}

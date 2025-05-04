@@ -1,0 +1,25 @@
+.doctors-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--card-background-color);
+  font-family: var(--main-font-family);
+  font-size: 1.1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.doctors-table th,
+.doctors-table td {
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+  color: var(--primary-text-color);
+}
+
+.doctors-table th {
+  background-color: var(--primary-color);
+  color: var(--card-background-color);
+}
+
+.doctors-table tr:nth-child(even) {
+  background-color: var(--background-color);
+}

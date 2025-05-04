@@ -1,0 +1,46 @@
+main.register-patient {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: inherit; /* Fixed height */
+  font-family: inherit;
+  font-size: 1.2rem;
+  background-color: #fdfdfd;
+}
+
+main.register-patient > form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 60%;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+form > .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+form > .field > label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+form > .field > input,
+form > .field > select {
+  padding: 0.4rem;
+  font-size: 0.9rem;
+  max-width: 100%;
+  background-color: var(--background-color);
+}
+
+
+.register-patient-heading, .register-patient-footer {
+  font-size: inherit ;
+}

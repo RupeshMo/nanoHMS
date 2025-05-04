@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   namespace :receptionists do
     get "dashboard/show"
     get "dashboard/new"
+    get "dashboard/doctors"
     post "dashboard/announce", to: "dashboard#announce"
     resources :patients
   end

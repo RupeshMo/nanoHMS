@@ -58,7 +58,7 @@ end
   private
 
   def patient_params
-    params.require(:patient).permit(:patient_name, :patient_email, :patient_mobile, :patient_address, :patient_gender, :patient_dob, :patient_age, :registration_fee)
+    params.require(:patient).permit(:patient_name, :patient_email, :patient_mobile, :patient_address, :patient_gender, :patient_dob, :patient_age, :registration_fee, :doctor_id)
   end
 
 end

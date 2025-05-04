@@ -5,7 +5,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
   enum role: { receptionist: "receptionist", doctor: "doctor"}
   has_one :doctor, dependent: :destroy
-
+  
   after_create :create_default_doctor
 
   private
