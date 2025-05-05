@@ -1,1 +1,26 @@
-<%= render 'receptionists/patients/shared/form', patient: @patient %>
+<table class="patient-table">
+  <thead>
+    <tr class="table-header">
+      <th>Name</th>
+      <th>Email</th>
+      <th>Mobile</th>
+      <th>Age</th>
+      <th>Gender</th>
+      <th>Address</th>
+      <th>DOB</th>
+      <th>Registeration fee</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="table-row">
+      <td class="table-cell"><%= patient.patient_name %></td>
+      <td class="table-cell"><%= patient.patient_email %></td>
+      <td class="table-cell"><%= patient.patient_mobile %></td>
+      <td class="table-cell"><%= patient.patient_age %></td>
+      <td class="table-cell"><%= patient.patient_gender %></td>
+      <td class="table-cell"><%= patient.patient_address %></td>
+      <td class="table-cell"><%= patient.patient_dob %></td>
+      <td class="table-cell"><%= patient.registration_fee %></td>
+    </tr>
+  </tbody>
+</table>

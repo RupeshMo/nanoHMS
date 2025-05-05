@@ -4,7 +4,10 @@ Rails.application.routes.draw do
     resources :patients do
       resources :consultations, module: :patients
     end
-    resources :tests
+    resources :tests do
+      patch 'update_status', on: :member
+    end
+    get "dashboard/graph"
     get "patients/index"
     get "patients/show"
     get "dashboard/show"

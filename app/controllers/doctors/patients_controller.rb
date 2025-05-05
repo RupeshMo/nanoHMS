@@ -5,6 +5,7 @@ class Doctors::PatientsController < Doctors::BaseController
   end
 
   def show
+    
   end
 
   private

@@ -2,7 +2,7 @@
   <thead>
     <tr>
       <th>ID</th>
-      <th>User ID</th>
+      <th>Name</th>
       <th>Department</th>
       <th>Consultation Fee</th>
       <th>Created At</th>
@@ -12,7 +12,7 @@
     <% @doctors.each do |doctor| %>
       <tr>
         <td><%= doctor.id %></td>
-        <td><%= doctor.user_id %></td>
+        <td><%= doctor.user&.name || "-" %></td>
         <td><%= doctor.department.presence || "-" %></td>
         <td><%= number_to_currency(doctor.consultation_fee, unit: "₹") %></td>
         <td><%= doctor.created_at.strftime("%Y-%m-%d") %></td>

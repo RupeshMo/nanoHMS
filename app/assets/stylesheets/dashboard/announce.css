@@ -1,0 +1,103 @@
+.announcement-popup,
+p.notice,
+p.alert {
+  position: fixed;
+  top: 30px; /* more spacing from top */
+  right: 30px; /* more spacing from right */
+  padding: 20px 25px; /* larger padding */
+  border-radius: 10px; /* slightly more rounded */
+  color: #fff;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* deeper shadow */
+  z-index: 1000;
+  max-width: 400px; /* increased max width */
+  font-size: 16px; /* slightly larger text */
+  opacity: 1;
+  background-color: var(--sidebar-background-color);
+}
+
+
+p.notice {
+  background-color: #2c7a7b; /* teal */
+}
+
+ p.alert {
+  background-color: #c53030; /* red */
+}
+ p.sucess{
+  background-color: #38a169; /* green */
+}
+
+.announcement-popup .close-btn {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.announcement-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: var(--primary-text-color);
+}
+
+.announcement-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: var(--card-background-color);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--secondary-text-color);
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--background-color);
+  transition: border 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-submit {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-submit:hover {
+  background-color: var(--secondary-color);
+}

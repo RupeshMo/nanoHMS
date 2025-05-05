@@ -4,6 +4,7 @@
   margin-bottom: 15px;
   font-weight: bold;
   color: var(--primary-text-color);
+  height: inherit;
 }
 
 /* Table Styling */
@@ -14,6 +15,30 @@
   font-size: 1.1rem;
   background-color: var(--card-background-color); /* White background for the table */
   border: 1px solid var(--border-color);
+  height: inherit;
+}
+
+.table-container {
+  /* max-height: 80vh;  */
+  height: inherit;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.scrollable-body {
+  height: inherit;
+  /* max-height: 60vh; */
+  overflow-y: auto;
+  display: block;
+}
+
+.scrollable-body .patient-table {
+  border-top: none;
+}
+
+.patient-table,
+.scrollable-body .patient-table {
+  table-layout: fixed;
 }
 
 /* Table Header */
@@ -54,6 +79,7 @@
   margin-right: 5px;
   font-size: 1rem;
   display: inline-block;
+  background-color: var(--primary-color);
 }
 
 .view {

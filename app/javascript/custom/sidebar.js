@@ -1,6 +1,7 @@
 console.log("worded");
 
 const sideBarCloseBtn = document.querySelector(".nav-controller > div.close-btn");
+console.log(sideBarCloseBtn)
 if (sideBarCloseBtn){
 
   sideBarCloseBtn.addEventListener("click", () => {

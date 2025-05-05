@@ -1,0 +1,54 @@
+<div turbo:onload="initializeChart()">
+  <canvas id="myChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  function initializeChart() {
+    const ctx = document.getElementById('myChart').getContext('2d');
+    let myChart;
+
+    // Function to create or update the chart
+    function createChart(data, labels) {
+      if (myChart) {
+        myChart.destroy(); // Destroy the old chart instance before creating a new one
+      }
+
+      myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'No. of Patients',
+            data: data,
+            borderWidth: 1,
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            borderColor: 'rgba(75, 192, 192, 1)',
+            hoverBackgroundColor: 'rgba(75, 192, 192, 0.4)',
+            hoverBorderColor: 'rgba(75, 192, 192, 1)',
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+
+    // Initialize chart with data from Ruby variables (embedded in JS)
+    const labels = <%= @patient_summary.keys.map(&:to_s).to_json.html_safe %>;
+    const data = <%= @patient_summary.values.to_json %>;
+
+    createChart(data, labels);
+  }
+
+  // Turbo's onload event will trigger the initialization of the chart
+  document.addEventListener("turbo:load", function() {
+    initializeChart();
+  });
+</script>

@@ -26,10 +26,16 @@ section.dashboard {
 /* Main interactive area inside dashboard */
 section.dashboard > .main-dashboard-interactive {
   display: grid;
-  grid-template-rows: 1fr 10fr 1fr;
+  grid-template-rows: auto 1fr auto;
   background-color: var(--background-color);
-  height: 100%;
-  width: 100%;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+section.dashboard > .main-dashboard-interactive > section {
+  overflow-y: auto;
+  min-height: 0;
 }
 
 /* Dashboard Header Styles */
@@ -100,7 +106,6 @@ footer a, .dashboard-header a {
 }
 
 
-/* Sidebar */
 aside.main-side-bar {
   background-color: var(--sidebar-background-color);
   width: 23%;
@@ -119,8 +124,8 @@ nav {
 }
 
 .nav-controller {
-  height: 10%;
-  background-color: var(--primary-color);
+  height: 5%;
+  /* background-color: var(--primary-color); */
   color: var(--card-background-color);
   display: flex;
   justify-content: space-between;

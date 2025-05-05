@@ -13,6 +13,8 @@
   background-color: transparent;
   font-weight: 500;
   transition: all 0.2s ease;
+  font-size: 1.2rem;
+
 }
 
 .tab-link:hover {

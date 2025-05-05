@@ -1,30 +1,12 @@
 class Receptionists::PatientsController < Receptionists::BaseController
 
   def index
-  @patients = Patient.all
-  respond_to do |format|
-    format.html do
-      if turbo_frame_request?
-        render partial: "receptionists/patients/index", locals: { patients: @patients }
-      else
-        render :index
-      end
-    end
+    @patients = Patient.all
   end
-end
 
-def new
-  @patient = Patient.new
-  respond_to do |format|
-    format.html do
-      if turbo_frame_request?
-        render partial: "receptionists/patients/new", locals: { patient: @patient }
-      else
-        render :new
-      end
-    end
+  def new
+    @patient = Patient.new
   end
-end
 
 
   def create
@@ -34,6 +16,10 @@ end
     else
       render :new
     end
+  end
+
+  def show
+    @patient = Patient.find(params[:id])
   end
 
   def edit

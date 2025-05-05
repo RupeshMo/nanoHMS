@@ -80,7 +80,10 @@ div.pattern-right {
   transform: scale(105%);
 }
 .main-auths-register {
-  
+  height: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .main-auths-register > form {
   display: flex;

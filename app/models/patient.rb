@@ -11,6 +11,6 @@ class Patient < ApplicationRecord
   validates :doctor_id, presence: true
 
   
-  has_many :consultations
+  has_many :consultations, dependent: :destroy
   belongs_to :doctor
 end

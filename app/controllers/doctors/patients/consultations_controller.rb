@@ -11,7 +11,7 @@ class Doctors::Patients::ConsultationsController < Doctors::BaseController
   def create
     debugger
     @consultation = @patient.consultations.build(consultation_params)
-    @consultation.doctor_id = current_user.id;
+    @consultation.doctor_id = current_user.doctor.id;
     
     if @consultation.save
       redirect_to doctors_patient_consultation_path(@patient, @consultation), notice: 'Consultation was successfully created.'

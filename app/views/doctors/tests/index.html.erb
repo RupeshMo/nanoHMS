@@ -1,0 +1,20 @@
+<h2 class="patient-list-title">Pending Tests</h2>
+
+<table class="patient-table">
+  <thead>
+    <tr>
+      <th class="table-header">Test Name</th>
+      <th class="table-header">Status</th>
+      <th class="table-header">Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @pending_tests.each do |pending_test| %>
+      <tr class="table-row">
+        <td class="table-cell"><%= pending_test.name %></td>
+        <td class="table-cell"><%= pending_test.status ? pending_test.status.capitalize : 'Not Set' %></td>
+        <td class="table-cell"><%= pending_test.result %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

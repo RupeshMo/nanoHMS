@@ -10,14 +10,14 @@ class Receptionists::DashboardController < Receptionists::BaseController
   end
 
   def announce
-    @announcement = Announcement.new(announcement_params)
-    if @announcement.save
-      redirect_to receptionists_dashboard_show_path, notice: "Announcement Sent!"
-    else
-      render :show, status: :unprocessible_entity
+    @announcement = Announcement.create!(announcement_params)
+    
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to receptionists_dashboard_show_path }
     end
-
   end
+  
 
   def doctors
     @doctors = Doctor.all

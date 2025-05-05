@@ -1,28 +1,35 @@
 <h2 class="patient-list-title">Assigned Patients</h2>
 
-<table class="patient-table">
-  <thead>
-    <tr>
-      <th class="table-header">Name</th>
-      <th class="table-header">Email</th>
-      <th class="table-header">Mobile</th>
-      <th class="table-header">Age</th>
-      <th class="table-header">Gender</th>
-      <th class="table-header">Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @patients.each do |patient| %>
-      <tr class="table-row">
-        <td class="table-cell"><%= patient.patient_name %></td>
-        <td class="table-cell"><%= patient.patient_email %></td>
-        <td class="table-cell"><%= patient.patient_mobile %></td>
-        <td class="table-cell"><%= patient.patient_age %></td>
-        <td class="table-cell"><%= patient.patient_gender %></td>
-        <td class="table-actions">
-          <%= link_to "Consult", new_doctors_patient_consultation_path(patient), class: "btn-action consult" %>
-        </td>
+<div class="table-container">
+  <table class="patient-table">
+    <thead>
+      <tr>
+        <th class="table-header">Name</th>
+        <th class="table-header">Email</th>
+        <th class="table-header">Mobile</th>
+        <th class="table-header">Age</th>
+        <th class="table-header">Gender</th>
+        <th class="table-header">Actions</th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+  </table>
+
+<div class="scrollable-body">
+    <table class="patient-table">
+      <tbody>
+        <% @patients.each do |patient| %>
+          <tr class="table-row">
+            <td class="table-cell"><%= patient.patient_name %></td>
+            <td class="table-cell"><%= patient.patient_email %></td>
+            <td class="table-cell"><%= patient.patient_mobile %></td>
+            <td class="table-cell"><%= patient.patient_age %></td>
+            <td class="table-cell"><%= patient.patient_gender %></td>
+            <td class="table-actions">
+              <%= link_to "Consult", new_doctors_patient_consultation_path(patient), class: "btn-action consult" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

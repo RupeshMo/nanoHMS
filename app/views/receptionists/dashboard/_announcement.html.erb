@@ -1,4 +1,5 @@
-<div class="announcement-popup">
+<div class="announcement-popup" id="announcement-<%= announcement.id %>">
+  <button class="close-btn" onclick="this.parentElement.remove()">×</button>
   <strong><%= announcement.title %></strong><br>
   <%= announcement.message %>
 </div>

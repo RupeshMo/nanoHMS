@@ -1,6 +1,5 @@
 <main class="register-patient">
-
-  <%= form_with model: [:receptionists, patient], local: true do |f| %>
+  <%= form_with model: [:receptionists, patient],  local: true do |f| %>
   <% if patient.errors.any? %>
   <div class="error-messages">
     <h3><%= pluralize(patient.errors.count, "error") %> prevented this patient from being saved:</h3>

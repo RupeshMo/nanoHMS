@@ -20,13 +20,26 @@
 
 <body>
   <main>
-      <!-- <p class="notice"><%= notice %></p>
-      <p class="alert"><%= alert %></p> -->
+      <% if flash.any? %>
+      <div id="popup-container">
+        <% flash.each do |type, message| %>
+          <% type = type.to_s == "alert" ? "alert" : (type.to_s == "notice" ? "notice" : type) %>
+          <div class="announcement-popup <%= type %>">
+            <button class="close-btn" onclick="this.parentElement.remove()">×</button>
+            <%= message %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+    <%= turbo_stream_from :announcements %>
+    <div id="announcement_stream"></div>
+
+
     <section class="dashboard">
       <aside class="main-side-bar">
         <nav>
           <div class="nav-controller">
-            <div class="close-btn">❌</div>
+            <div class="close-btn">X</div>
           </div>
           <div class="nav-links">
             <div class="links-ul">
@@ -42,7 +55,7 @@
         </nav>        
       </aside>
       <main class="main-dashboard-interactive">
-        <header class="dashboard-header">Welcome <%= current_user.role%>
+        <header class="dashboard-header">Welcome <%=current_user.name %> (<%= current_user.role%>)
         <%= button_to "Sign out", destroy_user_session_path, method: :delete %> 
         <%= link_to "Edit", edit_user_registration_path%>
         </header>
@@ -50,10 +63,12 @@
           <div class="tabs-section">
             <div class="tabs-group">
               <% if current_user.role == "receptionist" %>
-              <%= link_to "Register New Patient", new_receptionists_patient_path, data: { turbo_frame: "new_patient" } , class: "tab-link"%>
-              <%= link_to "View Patients", receptionists_patients_path, data: { turbo_frame: "new_patient" } ,  class: "tab-link"%>
+              <%= link_to "Register New Patient", new_receptionists_patient_path, class: "tab-link"%>
+              <%= link_to "View Patients", receptionists_patients_path, class: "tab-link"%>
               <% elsif current_user.role == "doctor" %>
-              <%= link_to "View Patients", doctors_patients_path, data: { turbo_frame: "new_patient" } ,  class: "tab-link"%>
+              <%= link_to "View Patients", doctors_patients_path, class: "tab-link"%>
+              <%= link_to "View Patient Summary", doctors_dashboard_graph_path, class: "tab-link" %>
+              <%= link_to "View pending consultations", doctors_tests_path, class: "tab-link" %>
               <%end%>
             </div>
           </div>
